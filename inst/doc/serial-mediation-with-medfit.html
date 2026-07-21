@@ -350,7 +350,7 @@ is the model-fitting layer of the mediationverse: it fits mediation
 models and extracts the path coefficients and their covariance matrix
 into a tidy S7 object. RMediation then computes a confidence interval
 for the (possibly serial) indirect effect from that object.</p>
-<p>This division of labour means you do <strong>not</strong> hand-build
+<p>This division of labor means you do <strong>not</strong> hand-build
 coefficient vectors and covariance matrices yourself —
 <code>medfit::extract_mediation()</code> produces them, and
 <code>RMediation::ci()</code> consumes them directly. This vignette
@@ -369,11 +369,11 @@ cleanly if it is missing.</p>
 <code>lavaan</code>, and let medfit extract a
 <code>SerialMediationData</code> object.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>n  <span class="ot">&lt;-</span> <span class="dv">800</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>X  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> X  <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">800</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>M2 <span class="ot">&lt;-</span> <span class="fl">0.6</span> <span class="sc">*</span> M1 <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>Y  <span class="ot">&lt;-</span> <span class="fl">0.7</span> <span class="sc">*</span> M2 <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fl">0.7</span> <span class="sc">*</span> M2 <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, M1, M2, Y)</span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="st">&quot;M1 ~ a*X</span></span>
@@ -383,13 +383,14 @@ cleanly if it is missing.</p>
 <span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a></span>
 <span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co"># medfit extracts the named estimates + covariance RMediation expects.</span></span>
 <span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>mu <span class="ot">&lt;-</span> medfit<span class="sc">::</span><span class="fu">extract_mediation</span>(</span>
-<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  fit, <span class="at">treatment =</span> <span class="st">&quot;X&quot;</span>, <span class="at">mediator =</span> <span class="fu">c</span>(<span class="st">&quot;M1&quot;</span>, <span class="st">&quot;M2&quot;</span>), <span class="at">outcome =</span> <span class="st">&quot;Y&quot;</span></span>
-<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>)</span>
-<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="fu">class</span>(mu)</span>
-<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt; [1] &quot;medfit::SerialMediationData&quot; &quot;S7_object&quot;</span></span>
-<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="fu">names</span>(mu<span class="sc">@</span>estimates)</span>
-<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="co">#&gt; [1] &quot;a&quot;       &quot;d1&quot;      &quot;b&quot;       &quot;cp&quot;      &quot;M1~~M1&quot;  &quot;M2~~M2&quot;  &quot;Y~~Y&quot;   </span></span>
-<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; [8] &quot;c_prime&quot;</span></span></code></pre></div>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  fit,</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>  <span class="at">treatment =</span> <span class="st">&quot;X&quot;</span>, <span class="at">mediator =</span> <span class="fu">c</span>(<span class="st">&quot;M1&quot;</span>, <span class="st">&quot;M2&quot;</span>), <span class="at">outcome =</span> <span class="st">&quot;Y&quot;</span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>)</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="fu">class</span>(mu)</span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; [1] &quot;medfit::SerialMediationData&quot; &quot;S7_object&quot;</span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="fu">names</span>(mu<span class="sc">@</span>estimates)</span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; [1] &quot;a&quot;       &quot;d1&quot;      &quot;b&quot;       &quot;cp&quot;      &quot;M1~~M1&quot;  &quot;M2~~M2&quot;  &quot;Y~~Y&quot;   </span></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="co">#&gt; [8] &quot;c_prime&quot;</span></span></code></pre></div>
 <p>The object carries the <code>a, d1, b, c_prime</code> name contract
 that RMediation’s path resolver depends on. Pass it straight to
 <code>ci()</code>:</p>
@@ -411,11 +412,11 @@ the first mediator model positionally, the remaining mediator models via
 (cross-equation covariances are zero by construction, with
 <code>cov(b, c&#39;)</code> preserved).</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>n  <span class="ot">&lt;-</span> <span class="dv">800</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>X  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> X  <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">800</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>M2 <span class="ot">&lt;-</span> <span class="fl">0.6</span> <span class="sc">*</span> M1 <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>Y  <span class="ot">&lt;-</span> <span class="fl">0.7</span> <span class="sc">*</span> M2 <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fl">0.7</span> <span class="sc">*</span> M2 <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, M1, M2, Y)</span>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>mu_lm <span class="ot">&lt;-</span> medfit<span class="sc">::</span><span class="fu">extract_mediation</span>(</span>

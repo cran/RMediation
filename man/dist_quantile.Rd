@@ -11,8 +11,16 @@ dist_quantile(object, ...)
 
 \item{...}{Additional arguments passed to methods.}
 }
+\value{
+A numeric vector of quantiles for the supplied probabilities, as
+returned by the dispatched method.
+}
 \description{
 Compute quantiles for distribution objects. This function computes quantiles
 for product normal distributions, not data quantiles (use \code{stats::quantile}
 for data).
+}
+\examples{
+pn <- ProductNormal(mu = c(0.5, 0.3), Sigma = diag(2) * 0.1)
+dist_quantile(pn, p = 0.025)
 }

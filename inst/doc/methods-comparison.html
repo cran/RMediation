@@ -357,7 +357,8 @@ for your mediation analysis.</p>
 intervals for indirect effects:</p>
 <ul>
 <li><strong>Distribution of Product (DOP)</strong>: Exact method for the
-product of two normal random variables</li>
+product of two or three normal random variables (<code>medci()</code> /
+<code>ProductNormal3</code>)</li>
 <li><strong>Monte Carlo (MC)</strong>: Simulation-based approach using
 random sampling</li>
 <li><strong>Asymptotic Normal</strong>: Traditional approach based on
@@ -370,23 +371,23 @@ Advanced frequentist method for hypothesis testing</li>
 <h2>Method Comparison</h2>
 <p>Let’s compare different methods using the same example:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># Same example parameters</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>mu.x <span class="ot">&lt;-</span> <span class="fl">0.5</span>  <span class="co"># Effect of X on M</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>mu.y <span class="ot">&lt;-</span> <span class="fl">0.6</span>  <span class="co"># Effect of M on Y (controlling for X)</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>mu.x <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="co"># Effect of X on M</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>mu.y <span class="ot">&lt;-</span> <span class="fl">0.6</span> <span class="co"># Effect of M on Y (controlling for X)</span></span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>se.x <span class="ot">&lt;-</span> <span class="fl">0.08</span> <span class="co"># Standard error of a path</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>se.y <span class="ot">&lt;-</span> <span class="fl">0.04</span> <span class="co"># Standard error of b path</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="dv">0</span>     <span class="co"># Correlation between a and b</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="dv">0</span> <span class="co"># Correlation between a and b</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a></span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co"># Compare all methods</span></span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">medci</span>(</span>
 <span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="at">mu.x =</span> mu.x, <span class="at">mu.y =</span> mu.y,</span>
 <span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>  <span class="at">se.x =</span> se.x, <span class="at">se.y =</span> se.y,</span>
 <span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="at">rho =</span> rho,</span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;all&quot;</span>,  <span class="co"># This gives results for all methods</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;all&quot;</span>, <span class="co"># This gives results for all methods</span></span>
 <span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span></span>
 <span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>)</span>
 <span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a></span>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co"># Print results</span></span>
-<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="cf">for</span>(method_name <span class="cf">in</span> <span class="fu">names</span>(results)) {</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="cf">for</span> (method_name <span class="cf">in</span> <span class="fu">names</span>(results)) {</span>
 <span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>, method_name, <span class="st">&quot;:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>  <span class="co"># Display the structure of each result</span></span>
 <span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a>  <span class="fu">str</span>(results[[method_name]])</span>
@@ -400,10 +401,10 @@ Advanced frequentist method for hypothesis testing</li>
 <span id="cb1-29"><a href="#cb1-29" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-30"><a href="#cb1-30" tabindex="-1"></a><span class="co">#&gt;  Monte Carlo :</span></span>
 <span id="cb1-31"><a href="#cb1-31" tabindex="-1"></a><span class="co">#&gt; List of 4</span></span>
-<span id="cb1-32"><a href="#cb1-32" tabindex="-1"></a><span class="co">#&gt;  $ 95% CI  : num [1:2] 0.201 0.406</span></span>
+<span id="cb1-32"><a href="#cb1-32" tabindex="-1"></a><span class="co">#&gt;  $ 95% CI  : num [1:2] 0.201 0.405</span></span>
 <span id="cb1-33"><a href="#cb1-33" tabindex="-1"></a><span class="co">#&gt;  $ Estimate: num 0.3</span></span>
-<span id="cb1-34"><a href="#cb1-34" tabindex="-1"></a><span class="co">#&gt;  $ SE      : num 0.0521</span></span>
-<span id="cb1-35"><a href="#cb1-35" tabindex="-1"></a><span class="co">#&gt;  $ MC.Error: num 5.21e-07</span></span>
+<span id="cb1-34"><a href="#cb1-34" tabindex="-1"></a><span class="co">#&gt;  $ SE      : num 0.0522</span></span>
+<span id="cb1-35"><a href="#cb1-35" tabindex="-1"></a><span class="co">#&gt;  $ MC.Error: num 5.22e-07</span></span>
 <span id="cb1-36"><a href="#cb1-36" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-37"><a href="#cb1-37" tabindex="-1"></a><span class="co">#&gt;  Asymptotic Normal :</span></span>
 <span id="cb1-38"><a href="#cb1-38" tabindex="-1"></a><span class="co">#&gt; List of 3</span></span>
@@ -423,7 +424,7 @@ Advanced frequentist method for hypothesis testing</li>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">mu.x =</span> <span class="fl">0.1</span>, <span class="at">mu.y =</span> <span class="fl">0.2</span>, <span class="at">se.x =</span> <span class="fl">0.05</span>, <span class="at">se.y =</span> <span class="fl">0.03</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>)</span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="fu">seq_along</span>(param_sets)) {</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(param_sets)) {</span>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  params <span class="ot">&lt;-</span> param_sets[[i]]</span>
 <span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Parameter set&quot;</span>, i, <span class="st">&quot;:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Effect sizes: a =&quot;</span>, params<span class="sc">$</span>mu.x, <span class="st">&quot;, b =&quot;</span>, params<span class="sc">$</span>mu.y, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
@@ -437,8 +438,8 @@ Advanced frequentist method for hypothesis testing</li>
 <span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>  )</span>
 <span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a></span>
 <span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a>  <span class="co"># Print confidence intervals from each method</span></span>
-<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>  <span class="cf">for</span>(method_name <span class="cf">in</span> <span class="fu">names</span>(results_subset)) {</span>
-<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>    ci_values <span class="ot">&lt;-</span> results_subset[[method_name]][[<span class="dv">1</span>]]  <span class="co"># Extract CI values</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>  <span class="cf">for</span> (method_name <span class="cf">in</span> <span class="fu">names</span>(results_subset)) {</span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>    ci_values <span class="ot">&lt;-</span> results_subset[[method_name]][[<span class="dv">1</span>]] <span class="co"># Extract CI values</span></span>
 <span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%-25s: [%.3f, %.3f]</span><span class="sc">\n</span><span class="st">&quot;</span>, method_name, ci_values[<span class="dv">1</span>], ci_values[<span class="dv">2</span>]))</span>
 <span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a>  }</span>
 <span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a>}</span>
@@ -446,19 +447,19 @@ Advanced frequentist method for hypothesis testing</li>
 <span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt; Parameter set 1 :</span></span>
 <span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; Effect sizes: a = 0.5 , b = 0.6 </span></span>
 <span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; Distribution of Product  : [0.201, 0.405]</span></span>
-<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; Monte Carlo              : [0.201, 0.405]</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; Monte Carlo              : [0.202, 0.405]</span></span>
 <span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a><span class="co">#&gt; Asymptotic Normal        : [0.198, 0.402]</span></span>
 <span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co">#&gt; Parameter set 2 :</span></span>
 <span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a><span class="co">#&gt; Effect sizes: a = 0.3 , b = 0.4 </span></span>
 <span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a><span class="co">#&gt; Distribution of Product  : [0.040, 0.209]</span></span>
-<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co">#&gt; Monte Carlo              : [0.041, 0.209]</span></span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co">#&gt; Monte Carlo              : [0.040, 0.210]</span></span>
 <span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a><span class="co">#&gt; Asymptotic Normal        : [0.036, 0.204]</span></span>
 <span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-42"><a href="#cb2-42" tabindex="-1"></a><span class="co">#&gt; Parameter set 3 :</span></span>
 <span id="cb2-43"><a href="#cb2-43" tabindex="-1"></a><span class="co">#&gt; Effect sizes: a = 0.1 , b = 0.2 </span></span>
 <span id="cb2-44"><a href="#cb2-44" tabindex="-1"></a><span class="co">#&gt; Distribution of Product  : [0.000, 0.042]</span></span>
-<span id="cb2-45"><a href="#cb2-45" tabindex="-1"></a><span class="co">#&gt; Monte Carlo              : [0.001, 0.042]</span></span>
+<span id="cb2-45"><a href="#cb2-45" tabindex="-1"></a><span class="co">#&gt; Monte Carlo              : [0.000, 0.042]</span></span>
 <span id="cb2-46"><a href="#cb2-46" tabindex="-1"></a><span class="co">#&gt; Asymptotic Normal        : [-0.001, 0.041]</span></span></code></pre></div>
 </div>
 <div id="when-to-use-each-method" class="section level2">
@@ -467,11 +468,12 @@ Advanced frequentist method for hypothesis testing</li>
 <h3>Distribution of Product (DOP)</h3>
 <ul>
 <li><strong>Best for:</strong> Small samples where normality assumptions
-may not hold</li>
-<li><strong>Advantages:</strong> Exact method for product of two
-normals, maintains Type I error rates</li>
-<li><strong>Disadvantages:</strong> Computationally intensive for
-complex models</li>
+may not hold; two- and three-variable products</li>
+<li><strong>Advantages:</strong> Exact method for product of two or
+three normals (<code>ProductNormal3</code>), maintains Type I error
+rates</li>
+<li><strong>Disadvantages:</strong> Limited to products of two or three
+variables; use MC for more complex functions</li>
 </ul>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Example using DOP method</span></span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>result_dop <span class="ot">&lt;-</span> <span class="fu">medci</span>(</span>
@@ -505,17 +507,17 @@ stability</li>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">se.x =</span> <span class="fl">0.08</span>, <span class="at">se.y =</span> <span class="fl">0.04</span>,</span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">rho =</span> <span class="dv">0</span>,</span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;mc&quot;</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">n.mc =</span> <span class="fl">1e5</span>  <span class="co"># Specify Monte Carlo sample size</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">n.mc =</span> <span class="fl">1e5</span> <span class="co"># Specify Monte Carlo sample size</span></span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>)</span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a></span>
 <span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Monte Carlo Method Results:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; Monte Carlo Method Results:</span></span>
 <span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="fu">str</span>(result_mc)</span>
 <span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; List of 4</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  $ 95% CI  : num [1:2] 0.202 0.407</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  $ 95% CI  : num [1:2] 0.201 0.405</span></span>
 <span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;  $ Estimate: num 0.3</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  $ SE      : num 0.0523</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  $ MC.Error: num 5.23e-07</span></span></code></pre></div>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  $ SE      : num 0.0521</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  $ MC.Error: num 5.21e-07</span></span></code></pre></div>
 </div>
 <div id="asymptotic-normal" class="section level3">
 <h3>Asymptotic Normal</h3>
@@ -549,8 +551,8 @@ in small samples</li>
 functionality:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Create a ProductNormal object (represents distribution of product)</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>pn <span class="ot">&lt;-</span> <span class="fu">ProductNormal</span>(</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">mu =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.6</span>),  <span class="co"># Means of the two variables</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">Sigma =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.0064</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.0016</span>), <span class="dv">2</span>, <span class="dv">2</span>)  <span class="co"># Covariance matrix (se.x^2, 0, 0, se.y^2)</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">mu =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.6</span>), <span class="co"># Means of the two variables</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">Sigma =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.0064</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.0016</span>), <span class="dv">2</span>, <span class="dv">2</span>) <span class="co"># Covariance matrix (se.x^2, 0, 0, se.y^2)</span></span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>)</span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a></span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co"># Compute cumulative distribution function</span></span>
@@ -566,8 +568,8 @@ functionality:</p>
 <span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;95% Confidence Interval:&quot;</span>, ci_result, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a></span>
 <span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co"># Print and summary methods</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="fu">show</span>(pn)  <span class="co"># Use show instead of print</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="fu">summary</span>(pn)  <span class="co"># This should work as it&#39;s a different S7 method</span></span></code></pre></div>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="fu">show</span>(pn) <span class="co"># Use show instead of print</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="fu">summary</span>(pn) <span class="co"># This should work as it&#39;s a different S7 method</span></span></code></pre></div>
 </div>
 <div id="practical-recommendations" class="section level2">
 <h2>Practical Recommendations</h2>

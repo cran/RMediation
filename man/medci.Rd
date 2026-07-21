@@ -137,16 +137,20 @@ res <- medci(
   type = "dop", plot = TRUE, plotCI = TRUE
 )
 ## Example 2
-res <- medci(mu.x = .2, mu.y = .4, se.x = 1, se.y = 1, rho = 0,
- alpha = .05, type = "all", plot = TRUE, plotCI = TRUE)
+res <- medci(
+  mu.x = .2, mu.y = .4, se.x = 1, se.y = 1, rho = 0,
+  alpha = .05, type = "all", plot = TRUE, plotCI = TRUE
+)
 ## Example 1
 res <- medci(
   mu.x = .2, mu.y = .4, se.x = 1, se.y = 1, rho = 0, alpha = .05,
   type = "dop", plot = TRUE, plotCI = TRUE
 )
 ## Example 2
-res <- medci(mu.x = .2, mu.y = .4, se.x = 1, se.y = 1, rho = 0,
- alpha = .05, type = "all", plot = TRUE, plotCI = TRUE)
+res <- medci(
+  mu.x = .2, mu.y = .4, se.x = 1, se.y = 1, rho = 0,
+  alpha = .05, type = "all", plot = TRUE, plotCI = TRUE
+)
 }
 \references{
 Craig, C. C. (1936). On the frequency function of \eqn{xy}.
@@ -180,9 +184,6 @@ confidence intervals. \emph{Behavior Research Methods}, \bold{43},
 692--700. \doi{doi:10.3758/s13428-011-0076-x}
 }
 \seealso{
-\code{\link{qprodnormal}} \code{\link{pprodnormal}} \code{\link{ci}}
-\code{\link{RMediation-package}}
-
 \code{\link{qprodnormal}} \code{\link{pprodnormal}} \code{\link{ci}}
 \code{\link{RMediation-package}}
 }
