@@ -18,6 +18,22 @@ list) as returned by the dispatched method.
 \description{
 Generic function for computing confidence intervals.
 }
+\details{
+For numeric estimates, pass them as the first argument by position, followed by their
+covariance matrix: \code{ci(c(a = .5, b = .4), Sigma, quant = ~ a * b)}. The estimates cannot
+be named \code{mu}, because the generic dispatches on its first argument, \code{object}. The
+other arguments are \code{Sigma} (a covariance matrix, or its lower triangle by column),
+\code{quant} (a one-sided formula in the names of the estimates), \code{alpha} (default 0.05),
+\code{type} (\code{"MC"}, \code{"asymp"} or \code{"all"}), \code{n.mc}, \code{plot},
+\code{plotCI}, \code{H0}, \code{mu0} and \code{Sigma0}.
+
+For numeric vectors or lavaan fits with a formula quantity, the Monte Carlo
+component reports MCError as the sampling standard error of the simulated mean
+(SE / sqrt(n.mc)); this is not the error of the interval endpoints. With
+H0 = TRUE, the Monte Carlo result contains the alternative and null results.
+The type = "all" route preserves H0, mu0 and Sigma0 for its MC component;
+the asymptotic component remains the interval at the supplied estimates.
+}
 \examples{
 pn <- ProductNormal(mu = c(0.5, 0.3), Sigma = diag(2) * 0.1)
 ci(pn)

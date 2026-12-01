@@ -76,36 +76,43 @@ comparison <- medci(
 # Show comparison
 str(comparison)
 
-## ----lavaan-integration, eval = FALSE-----------------------------------------
-# library(lavaan)
-# 
-# # Define a simple mediation model
-# model <- "
-#   # Direct effect
-#   Y ~ c*X
-# 
-#   # Mediator
-#   M ~ a*X
-#   Y ~ b*M
-# 
-#   # Indirect effect
-#   ab := a*b
-#   # Total effect
-#   total := c + (a*b)
-# "
-# # Simulate data
-# set.seed(123)
-# n <- 1000
-# X <- rnorm(n)
-# M <- 0.5 * X + rnorm(n)
-# Y <- 0.3 * M + 0.2 * X + rnorm(n)
-# df <- data.frame(X, M, Y)
-# 
-# # This would be fitted with your data
-# fit <- sem(model, data = df)
-# 
-# # Automatically compute CI for defined parameters
-# ci(fit) # This would auto-detect 'ab' parameter
+## ----lavaan-integration-------------------------------------------------------
+library(lavaan)
+
+# Define a simple mediation model
+model <- "
+  # Direct effect
+  Y ~ c*X
+
+  # Mediator
+  M ~ a*X
+  Y ~ b*M
+
+  # Indirect effect
+  ab := a*b
+  # Total effect
+  total := c + (a*b)
+"
+# Simulate data
+set.seed(123)
+n <- 1000
+X <- rnorm(n)
+M <- 0.5 * X + rnorm(n)
+Y <- 0.3 * M + 0.2 * X + rnorm(n)
+df <- data.frame(X, M, Y)
+
+fit <- sem(model, data = df)
+
+# One interval per defined parameter
+set.seed(1)
+res <- ci(fit)
+names(res)
+
+# A product of two coefficients: the distribution of the product (type = "dop")
+res$ab
+
+# Not a product (a sum): a Monte Carlo interval
+res$total[c("Estimate", "SE")]
 
 ## ----validation, eval = FALSE-------------------------------------------------
 # # These would throw helpful error messages:

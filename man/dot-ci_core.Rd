@@ -55,7 +55,7 @@ specify \code{plot="TRUE"}. The default value is \code{FALSE}.}
 
 \item{n.mc}{Monte Carlo sample size (default: 1e5). Larger values provide
 more precision but take longer to compute. For most applications, 1e5
-provides adequate precision (MC error < 0.05\% of SE).}
+reduces the sampling error of the simulated mean to about 0.32\% of SE.}
 
 \item{H0}{False. If \code{TRUE}, it will estimate the sampling distribution
 of \eqn{H_0: f(\mathbf{b}) = 0}. See the arguments \code{mu0} and \code{Sigma0}.}
@@ -77,8 +77,16 @@ When \code{type} is \code{"MC"} or \code{"asymp"}, \code{ci} returns
 a \link{list} that contains: \item{CI}{a vector of lower and upper
 confidence limits (at significance level \eqn{\alpha}),}
 \item{Estimate}{a point estimate of the quantity of interest,}
-\item{SE}{standard error of the quantity of interest,} \item{MC Error}{When
-\code{type="MC"}, error of the Monte Carlo estimate.} When
+\item{SE}{standard error of the quantity of interest,} \item{MCError}{When
+\code{type="MC"}, sampling standard error of the simulated mean, SE / sqrt(n.mc),}
+\item{p}{When \code{type="MC"}, a two-sided Monte Carlo proportion:
+\code{2 * min(P, 1 - P)}, where \code{P} is the share of simulated values of
+the quantity that are greater than 0. It is the "P Value" printed on the density
+plot. It describes where the sampling distribution of the estimate lies relative to 0; it is
+\emph{not} a test against a null distribution, and it is exactly 0 whenever
+every simulated value has the same sign, so it cannot rank clearly nonzero effects.
+To test a hypothesis such as a product equal to 0, use \code{\link{mbco}}.
+The asymptotic result has no \code{p} element.} When
 \code{type="all"}, \code{ci} returns a \link{list} of two objects, each of
 which a \link{list} that contains the results produced by each method as
 described above.

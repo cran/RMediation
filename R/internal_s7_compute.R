@@ -1,12 +1,28 @@
 # Internal S7-native compute functions
 # These functions form the computational core and work with ProductNormal objects
 
+# Correlation from a covariance and two standard deviations. For a perfectly correlated pair (the same
+# coefficient twice, `a*a`) Sigma[1, 2] equals both variances, yet sqrt(v) * sqrt(v) is not always v in floating
+# point, so the ratio can be 1 +/- one rounding step. Above 1 the DOP root-finder fails (NaN, then "non-finite
+# function value"); below 1 it takes the slower near-collinear branch. A ratio within 1e-12 of +/-1 is snapped to
+# exactly +/-1 so the closed-form collinear branch is used; anything further out is left alone, so a genuinely
+# invalid correlation is still rejected by the callers' checks.
+#' @noRd
+.cov_to_rho <- function(cov12, se.x, se.y) {
+  rho <- cov12 / (se.x * se.y)
+  if (is.finite(rho) && abs(abs(rho) - 1) <= 1e-12) {
+    rho <- sign(rho)
+  }
+  rho
+}
+
 #' Internal: Compute CI using Distribution of Product (Meeker & Escobar 1994)
 #'
 #' Computes confidence intervals for the product of two normal random variables
 #' using the exact distribution method. The point estimate is
 #' \eqn{\mu_x\mu_y + \sigma_{xy}} and the standard error follows Craig (1936):
-#' \deqn{SE = \sqrt{\sigma_y^2\mu_x^2 + \sigma_x^2\mu_y^2 + 2\mu_x\mu_y\rho\sigma_x\sigma_y + \sigma_x^2\sigma_y^2 + \sigma_x^2\sigma_y^2\rho^2}}
+#' \deqn{SE = \sqrt{\sigma_y^2\mu_x^2 + \sigma_x^2\mu_y^2 + 2\mu_x\mu_y\rho\sigma_x\sigma_y + \sigma_x^2\sigma_y^2 +
+#' \sigma_x^2\sigma_y^2\rho^2}}
 #'
 #' @param object ProductNormal object
 #' @param alpha Significance level (default: 0.05)
@@ -23,7 +39,7 @@
   # Extract parameters
   se.x <- sqrt(Sigma[1, 1])
   se.y <- sqrt(Sigma[2, 2])
-  rho <- Sigma[1, 2] / (se.x * se.y)
+  rho <- .cov_to_rho(Sigma[1, 2], se.x, se.y)
   mu.x <- mu[1]
   mu.y <- mu[2]
 
@@ -51,67 +67,12 @@
 
 #' Internal: Compute quantile using Meeker & Escobar (1994) algorithm
 #'
+#' Delegates to `qprodnormalMeeker()` so the S7 core and `medci()` share one integral
+#' (this function used to carry its own copy, which kept the issue #60 defect).
+#'
 #' @keywords internal
 .compute_quantile_dop_internal <- function(p, mu.x, mu.y, se.x, se.y, rho = 0, lower.tail = TRUE) {
-  max.iter <- 1000
-
-  # Rescale distributions so SD = 1
-  mu.a <- mu.x / se.x
-  mu.b <- mu.y / se.y
-  se.ab <- sqrt(1 + mu.a^2 + mu.b^2 + 2 * mu.a * mu.b * rho + rho^2)
-  s.a.on.b <- sqrt(1 - rho^2) # SD of b conditional on a
-
-  if (lower.tail == FALSE) {
-    u0 <- mu.a * mu.b + 6 * se.ab # upper
-    l0 <- mu.a * mu.b - 6 * se.ab
-    alpha <- 1 - p
-  } else {
-    l0 <- mu.a * mu.b - 6 * se.ab # lower
-    u0 <- mu.a * mu.b + 6 * se.ab
-    alpha <- p
-  }
-
-  # Define CDF function
-  gx <- function(x, z) {
-    mu.a.on.b <- mu.a + rho * (x - mu.b) # mean of a conditional on b
-    integ <- pnorm(sign(x) * (z / x - mu.a.on.b) / s.a.on.b) * dnorm(x - mu.b)
-    return(integ)
-  }
-
-  fx <- function(z) {
-    return(integrate(gx, lower = -Inf, upper = Inf, z = z)$value - alpha)
-  }
-
-  # Find bracketing interval
-  p.l <- fx(l0)
-  p.u <- fx(u0)
-  iter <- 0
-
-  while (p.l > 0) {
-    iter <- iter + 1
-    l0 <- l0 - 0.5 * se.ab
-    p.l <- fx(l0)
-    if (iter > max.iter) {
-      stop("Numerical algorithm does not work in type='dop'! please use type='MC'.\n")
-    }
-  }
-
-  iter <- 0 # Reset iteration counter
-  while (p.u < 0) {
-    iter <- iter + 1
-    u0 <- u0 + 0.5 * se.ab
-    p.u <- fx(u0)
-    if (iter > max.iter) {
-      stop("Numerical algorithm does not work in type='dop'! please use type='MC'.\n")
-    }
-  }
-
-  # Root finding
-  res <- uniroot(fx, c(l0, u0))
-  new <- res$root * se.x * se.y # Scale back
-  error.new <- res$estim.prec
-
-  list(q = new, error = error.new)
+  qprodnormalMeeker(p, mu.x, mu.y, se.x, se.y, rho, lower.tail)
 }
 
 #' Internal: Compute CI using Monte Carlo method
@@ -156,7 +117,8 @@
 #'
 #' Computes asymptotic confidence intervals using normal approximation (Sobel test).
 #' The standard error is computed using Craig's (1936) formula:
-#' \deqn{SE = \sqrt{\sigma_y^2\mu_x^2 + \sigma_x^2\mu_y^2 + 2\mu_x\mu_y\rho\sigma_x\sigma_y + \sigma_x^2\sigma_y^2 + \sigma_x^2\sigma_y^2\rho^2}}
+#' \deqn{SE = \sqrt{\sigma_y^2\mu_x^2 + \sigma_x^2\mu_y^2 + 2\mu_x\mu_y\rho\sigma_x\sigma_y + \sigma_x^2\sigma_y^2 +
+#' \sigma_x^2\sigma_y^2\rho^2}}
 #' and the CI is \eqn{Estimate \pm z_{1-\alpha/2} \times SE}, where \eqn{z_{1-\alpha/2}}
 #' is the standard normal quantile.
 #'
@@ -175,7 +137,7 @@
   # Extract parameters
   se.x <- sqrt(Sigma[1, 1])
   se.y <- sqrt(Sigma[2, 2])
-  rho <- Sigma[1, 2] / (se.x * se.y)
+  rho <- .cov_to_rho(Sigma[1, 2], se.x, se.y)
   mu.x <- mu[1]
   mu.y <- mu[2]
 
@@ -219,7 +181,7 @@
   # Extract parameters
   se.x <- sqrt(Sigma[1, 1])
   se.y <- sqrt(Sigma[2, 2])
-  rho <- Sigma[1, 2] / (se.x * se.y)
+  rho <- .cov_to_rho(Sigma[1, 2], se.x, se.y)
   mu.x <- mu[1]
   mu.y <- mu[2]
 
@@ -275,9 +237,9 @@
 #' Internal: Compute quantile using Distribution of Product
 #'
 #' @param object ProductNormal object
-#' @param p Probability
+#' @param p Probability, or a vector of probabilities
 #' @param lower.tail Logical; if TRUE (default), probabilities are P(X <= x)
-#' @return Quantile value
+#' @return A list with `q` (one quantile per element of `p`, names kept) and `error`
 #' @keywords internal
 .compute_quantile_dop <- function(object, p, lower.tail = TRUE) {
   mu <- object@mu
@@ -290,11 +252,19 @@
   # Extract parameters
   se.x <- sqrt(Sigma[1, 1])
   se.y <- sqrt(Sigma[2, 2])
-  rho <- Sigma[1, 2] / (se.x * se.y)
+  rho <- .cov_to_rho(Sigma[1, 2], se.x, se.y)
   mu.x <- mu[1]
   mu.y <- mu[2]
 
-  .compute_quantile_dop_internal(p, mu.x, mu.y, se.x, se.y, rho, lower.tail)
+  # The root-finder takes one probability at a time, so a vector p is handled element by element (#176).
+  res <- lapply(p, function(pp) {
+    .compute_quantile_dop_internal(pp, mu.x, mu.y, se.x, se.y, rho, lower.tail)
+  })
+  q <- vapply(res, function(r) as.numeric(r$q), numeric(1))
+  error <- vapply(res, function(r) as.numeric(r$error), numeric(1))
+  names(q) <- names(p)
+  names(error) <- names(p)
+  list(q = q, error = error)
 }
 
 #' Internal: Compute quantile using Monte Carlo

@@ -376,7 +376,7 @@ statistics:</p>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a></span>
 <span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co"># Or access specific components</span></span>
 <span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Confidence Interval:&quot;</span>, result<span class="sc">$</span><span class="st">`</span><span class="at">95% CI</span><span class="st">`</span>, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; Confidence Interval: 0.2010806 0.4053619</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; Confidence Interval: 0.2010806 0.405362</span></span>
 <span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Estimate:&quot;</span>, result<span class="sc">$</span>Estimate, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; Estimate: 0.3</span></span>
 <span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Standard Error:&quot;</span>, result<span class="sc">$</span>SE, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
@@ -387,8 +387,8 @@ statistics:</p>
 <p>For more complex mediation models with multiple mediators:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Example: Two sequential mediators</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>result2 <span class="ot">&lt;-</span> <span class="fu">ci</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">b1 =</span> <span class="dv">1</span>, <span class="at">b2 =</span> .<span class="dv">7</span>, <span class="at">b3 =</span> .<span class="dv">6</span>, <span class="at">b4 =</span> .<span class="dv">45</span>),</span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">Sigma =</span> <span class="fu">c</span>(.<span class="dv">05</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, .<span class="dv">05</span>, <span class="dv">0</span>, <span class="dv">0</span>, .<span class="dv">03</span>, <span class="dv">0</span>, .<span class="dv">03</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">b1 =</span> <span class="dv">1</span>, <span class="at">b2 =</span> <span class="fl">.7</span>, <span class="at">b3 =</span> <span class="fl">.6</span>, <span class="at">b4 =</span> <span class="fl">.45</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">Sigma =</span> <span class="fu">c</span>(<span class="fl">.05</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">.05</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">.03</span>, <span class="dv">0</span>, <span class="fl">.03</span>),</span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">quant =</span> <span class="sc">~</span> b1 <span class="sc">*</span> b2 <span class="sc">*</span> b3 <span class="sc">*</span> b4,</span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;MC&quot;</span>,</span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span> <span class="co"># Set to TRUE to see visualization</span></span>
@@ -396,12 +396,12 @@ statistics:</p>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a></span>
 <span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="fu">str</span>(result2)</span>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; List of 5</span></span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;  $         : Named num [1:2] 0.0237 0.5002</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;  $         : Named num [1:2] 0.0232 0.5016</span></span>
 <span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;   ..- attr(*, &quot;names&quot;)= chr [1:2] &quot;2.5 %&quot; &quot;97.5 %&quot;</span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  $ Estimate: num 0.19</span></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;  $ SE      : num 0.125</span></span>
-<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;  $ MCError : num 1.25e-06</span></span>
-<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;  $ p       : num 0.0121</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  $ Estimate: num 0.189</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;  $ SE      : num 0.126</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;  $ MCError : num 0.000397</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;  $ p       : num 0.0116</span></span>
 <span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;  - attr(*, &quot;quant&quot;)=Class &#39;formula&#39;  language ~b1 * b2 * b3 * b4</span></span>
 <span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;   .. ..- attr(*, &quot;.Environment&quot;)=&lt;environment: R_GlobalEnv&gt;</span></span></code></pre></div>
 </div>
@@ -467,10 +467,10 @@ medci)</li>
 <span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt;   ..$ Estimate: num 0.3</span></span>
 <span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt;   ..$ SE      : num 0.0521</span></span>
 <span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt;  $ Monte Carlo            :List of 4</span></span>
-<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt;   ..$ 95% CI  : num [1:2] 0.201 0.405</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt;   ..$ 95% CI  : num [1:2] 0.201 0.406</span></span>
 <span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt;   ..$ Estimate: num 0.3</span></span>
-<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt;   ..$ SE      : num 0.0521</span></span>
-<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt;   ..$ MC.Error: num 5.21e-07</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt;   ..$ SE      : num 0.0522</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt;   ..$ MC.Error: num 0.000165</span></span>
 <span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt;  $ Asymptotic Normal      :List of 3</span></span>
 <span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt;   ..$ 95% CI  : num [1:2] 0.198 0.402</span></span>
 <span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt;   ..$ Estimate: num 0.3</span></span>
@@ -478,36 +478,79 @@ medci)</li>
 </div>
 <div id="integration-with-structural-equation-modeling" class="section level2">
 <h2>Integration with Structural Equation Modeling</h2>
-<p>RMediation integrates seamlessly with popular SEM packages:</p>
+<p><code>ci()</code> accepts a fitted <code>lavaan</code> model and
+returns one interval for each defined parameter (<code>:=</code>), named
+by its label:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co"># Define a simple mediation model</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="st">&quot;</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="st">  # Direct effect</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="st">  Y ~ c*X</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="st">  # Mediator</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="st">  M ~ a*X</span></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="st">  Y ~ b*M</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="st">  # Indirect effect</span></span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="st">  ab := a*b</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="st">  # Total effect</span></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="st">  total := c + (a*b)</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="st">&quot;</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co"># Simulate data</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> M <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, M, Y)</span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co"># This would be fitted with your data</span></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">sem</span>(model, <span class="at">data =</span> df)</span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a></span>
-<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co"># Automatically compute CI for defined parameters</span></span>
-<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="fu">ci</span>(fit) <span class="co"># This would auto-detect &#39;ab&#39; parameter</span></span></code></pre></div>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; This is lavaan 0.7-3</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; lavaan is FREE software! Please report any bugs.</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># Define a simple mediation model</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="st">&quot;</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="st">  # Direct effect</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="st">  Y ~ c*X</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="st">  # Mediator</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="st">  M ~ a*X</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="st">  Y ~ b*M</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="st">  # Indirect effect</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="st">  ab := a*b</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="st">  # Total effect</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="st">  total := c + (a*b)</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="st">&quot;</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co"># Simulate data</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> M <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> X <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X, M, Y)</span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">sem</span>(model, <span class="at">data =</span> df)</span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co"># One interval per defined parameter</span></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">ci</span>(fit)</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="fu">names</span>(res)</span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a><span class="co">#&gt; [1] &quot;ab&quot;    &quot;total&quot;</span></span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a></span>
+<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a><span class="co"># A product of two coefficients: the distribution of the product (type = &quot;dop&quot;)</span></span>
+<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a>res<span class="sc">$</span>ab</span>
+<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a><span class="co">#&gt; $CI</span></span>
+<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a><span class="co">#&gt; [1] 0.1527905 0.2348190</span></span>
+<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="co">#&gt; $Estimate</span></span>
+<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; [1] 0.1925895</span></span>
+<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a><span class="co">#&gt; $SE</span></span>
+<span id="cb6-44"><a href="#cb6-44" tabindex="-1"></a><span class="co">#&gt; [1] 0.02093011</span></span>
+<span id="cb6-45"><a href="#cb6-45" tabindex="-1"></a></span>
+<span id="cb6-46"><a href="#cb6-46" tabindex="-1"></a><span class="co"># Not a product (a sum): a Monte Carlo interval</span></span>
+<span id="cb6-47"><a href="#cb6-47" tabindex="-1"></a>res<span class="sc">$</span>total[<span class="fu">c</span>(<span class="st">&quot;Estimate&quot;</span>, <span class="st">&quot;SE&quot;</span>)]</span>
+<span id="cb6-48"><a href="#cb6-48" tabindex="-1"></a><span class="co">#&gt; $Estimate</span></span>
+<span id="cb6-49"><a href="#cb6-49" tabindex="-1"></a><span class="co">#&gt; [1] 0.3572871</span></span>
+<span id="cb6-50"><a href="#cb6-50" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-51"><a href="#cb6-51" tabindex="-1"></a><span class="co">#&gt; $SE</span></span>
+<span id="cb6-52"><a href="#cb6-52" tabindex="-1"></a><span class="co">#&gt; [1] 0.0329727</span></span></code></pre></div>
+<p>How each definition is handled:</p>
+<ul>
+<li>A product of <strong>two</strong> coefficients
+(<code>ab := a*b</code>) gets the interval you ask for with
+<code>type</code>.</li>
+<li>A product of exactly <strong>three</strong> (<code>a*b*c</code>, a
+serial indirect effect) gets the exact three-factor interval, whatever
+<code>type</code> is. Four or more get a Monte Carlo interval.</li>
+<li>Anything else, such as the sum <code>total := c + (a*b)</code>, gets
+a Monte Carlo interval. When you set <code>type</code> yourself, a
+warning says so.</li>
+<li>A definition may use another one (<code>abc := ab*c</code>). One
+that cannot be resolved gets a warning and a <code>NULL</code> entry,
+and the other intervals are still returned.</li>
+</ul>
+<p>The result names differ between these cases, so index them by name.
+The <a href="https://data-wise.github.io/rmediation/articles/technical-notes.html">Technical
+Notes</a> give the details.</p>
 </div>
 <div id="validation-and-error-handling" class="section level2">
 <h2>Validation and Error Handling</h2>

@@ -1,11 +1,8 @@
 Package: RMediation
 Type: Package
 Title: Mediation Analysis Confidence Intervals
-Version: 1.6.1
-Date: 2026-06-30
-Author: Davood Tofighi [aut, cre] (ORCID:
-    <https://orcid.org/0000-0001-8523-7776>)
-Maintainer: Davood Tofighi <dtofighi@gmail.com>
+Version: 1.11.3
+Date: 2026-11-30
 Authors@R: person("Davood", "Tofighi",
     email = "dtofighi@gmail.com",
     role = c("aut", "cre"),
@@ -34,16 +31,19 @@ Depends: R (>= 4.1.0)
 Imports: checkmate (>= 2.1.0), cubature (>= 2.1.0), graphics (>=
         4.1.0), grDevices (>= 4.1.0), lavaan (>= 0.5-20), MASS (>=
         7.3), methods, S7
-Suggests: knitr, medfit (>= 0.2.0), OpenMx (>= 2.13), rmarkdown,
-        testthat (>= 3.0.0)
+Suggests: knitr, medfit (>= 0.8.0), mvtnorm, OpenMx (>= 2.13),
+        rmarkdown, testthat (>= 3.0.0), withr
 VignetteBuilder: knitr
 Encoding: UTF-8
 Language: en-US
 LazyData: true
 Config/testthat/edition: 3
 Config/Needs/website: pkgdown, quarto
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-07-21 22:46:00 UTC; dt
+Packaged: 2026-12-01 01:23:27 UTC; davood
+Author: Davood Tofighi [aut, cre] (ORCID:
+    <https://orcid.org/0000-0001-8523-7776>)
+Maintainer: Davood Tofighi <dtofighi@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-07-21 23:40:02 UTC
+Date/Publication: 2026-12-01 03:40:02 UTC
